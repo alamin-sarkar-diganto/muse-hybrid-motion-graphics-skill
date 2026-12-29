@@ -1,0 +1,49 @@
+{
+  "scenes": [
+    {
+      "duration": 1.5,
+      "theme": "dark-grid",
+      "accent": "#FF7A1A",
+      "elements": [
+        {
+          "type": "text",
+          "text": "DARK",
+          "size": 120,
+          "y": 850,
+          "start": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "selection",
+          "text": "hook",
+          "size": 90,
+          "y": 1050,
+          "start": 0.3,
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "duration": 1.5,
+      "theme": "cream",
+      "accent": "#22C55E",
+      "elements": [
+        {
+          "type": "text",
+          "text": "CREAM",
+          "size": 120,
+          "y": 850,
+          "start": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "pill",
+          "text": "explain clearly",
+          "y": 1050,
+          "start": 0.3,
+          "duration": 0.8
+        }
+      ]
+    }
+  ]
+}

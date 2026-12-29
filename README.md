@@ -6,7 +6,7 @@
 
 **Hybrid = every direction mixed into one pipeline** — dark-grid drama, cream-paper clarity,
 editor selection type, phone storytelling, prompt cards, hub diagrams and compare cards,
-rendered as real code-drawn animation. No AI video model. No network. No telemetry.
+rendered as real code-drawn animation. No AI video model. The 2D pipeline needs no network; the optional Three.js example loads a pinned CDN build, only with user approval.
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3a78f6?style=for-the-badge&logo=python&logoColor=white)
 ![Canvas](https://img.shields.io/badge/Canvas-1080%C3%971920-161826?style=for-the-badge)
@@ -201,25 +201,66 @@ muse-hybrid-motion-graphics-skill/
 ├── docs/
 │   ├── direction.md           ← creative direction / taste rules
 │   ├── development.md         ← technical rules (bridge to direction)
-│   └── reference-style.md     ← the 9 directions, in detail
+│   ├── reference-style.md     ← the 9 directions, in detail
+│   └── tools/                 ← prottek tool/script er alada doc
 ├── scripts/
 │   └── render.py              ← original renderer (PIL + ffmpeg)
 ├── examples/
 │   ├── reference-style.json   ← hybrid demo: dark → cream → cream → dark
 │   ├── intro.json             ← single-scene intro
-│   └── stat.json              ← ring stat + card
+│   ├── stat.json              ← ring stat + card
+│   ├── animations/            ← 01–08 alada direction animation JSON
+│   └── threejs/               ← orbital-hero.html (real 3D)
 ├── assets/
 │   ├── pipeline.svg           ← animated pipeline banner
 │   ├── preview.gif            ← animated style preview
-│   └── preview.png            ← four-scene contact sheet
+│   ├── preview.png            ← four-scene contact sheet
+│   ├── animations/            ← per-direction GIF previews
+│   └── threejs-preview.svg    ← animated 3D concept preview
 └── tests/
     └── smoke_test.py          ← renders + probes intro and reference-style
 ```
 
+---
+
+## 🧰 Ki ki tools / scripts ase, kivabe kaj kore
+
+Prottek tool/script er alada doc + alada animation example: [`docs/tools/`](docs/tools/README.md)
+
+| Tool / script | Ki kore | Doc | Animation example |
+|---|---|---|---|
+| `scripts/render.py` | Scene JSON pore, frame eke, MP4/GIF banay | [render-py.md](docs/tools/render-py.md) | `01-text` |
+| Scene JSON | Animation recipe: ki, kokhon, kotokkhon | [scene-json.md](docs/tools/scene-json.md) | `08-hybrid` |
+| Pillow (PIL) | Proti frame aka: text, card, phone, diagram | [pillow.md](docs/tools/pillow.md) | `02-selection` |
+| ffmpeg + ffprobe | Frame encode kore video, size verify | [ffmpeg-ffprobe.md](docs/tools/ffmpeg-ffprobe.md) | `07-stats` |
+| `tests/smoke_test.py` | Render + probe kore proof | [smoke-test.md](docs/tools/smoke-test.md) | `04-prompt` |
+| Three.js | Browser e real 3D WebGL animation | [threejs.md](docs/tools/threejs.md) | `orbital-hero.html` |
+| SVG + SMIL | README banner/preview animation | [svg-smil.md](docs/tools/svg-smil.md) | `pipeline.svg` |
+| Mermaid | Text theke pipeline graph | [mermaid.md](docs/tools/mermaid.md) | README flowchart |
+
+Direction animation examples alada alada: `examples/animations/01-text.json` theke
+`08-hybrid.json`, GIF preview `assets/animations/` — text, selection, phone, prompt,
+diagram, compare/checklist, stats, dark↔cream hybrid.
+
+### 🌐 Three.js animation (real 3D)
+
+<img src="assets/threejs-preview.svg" alt="Animated Three.js orbital preview" width="270"/>
+
+[`examples/threejs/orbital-hero.html`](examples/threejs/orbital-hero.html) — original
+Three.js scene: wireframe core sphere, 3 orbit rings with satellites, 900 particles,
+floor grid, pointer parallax, Space to pause. Customise via URL params
+(`?title=...&accent=%2322c55e&speed=1.4`).
+
+> Three.js loads from a pinned CDN (`three@0.160.0`, MIT License) — network is needed
+> for this example only, so open/run it only with the user's approval. CDN blocked or
+> offline? The page shows a fallback; vendoring steps are in
+> [`docs/tools/threejs.md`](docs/tools/threejs.md). The preview above is an animated
+> SVG concept preview; the real scene renders live with WebGL in the browser.
+
 ## 🔒 Safety & honesty
 
 - **Approval first.** Repo code never runs just because a link was shared.
-- **No network, no telemetry, no external assets** — system fonts only, everything drawn in code.
+- **2D pipeline: no network, no telemetry, no external assets** — system fonts only. Optional Three.js example uses a pinned CDN (MIT) with approval + offline fallback.
 - **Original implementation.** The style system is inspired by common motion-design patterns;
   all code, copy and examples here are original. Bring your own product names and text.
 - **Verified or it didn't happen.** Output dimensions/duration are probed before delivery.

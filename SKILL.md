@@ -1,6 +1,6 @@
 ---
 name: muse-hybrid-motion-graphics
-description: Render original 1080x1920 motion-graphics MP4/GIF from scene JSON with Python/PIL/ffmpeg. Use when user asks for motion graphics, animated intro/stat/quote video, or gives this repo link.
+description: Render original 1080x1920 motion-graphics MP4/GIF from scene JSON with Python/PIL/ffmpeg, plus an optional Three.js real-3D browser example. Use when user asks for motion graphics, animated intro/stat/quote video, or gives this repo link.
 ---
 
 # Muse Hybrid Motion Graphics
@@ -14,3 +14,6 @@ A repo link is permission to look, not to run. Before executing scripts or insta
 3. Author scene JSON from the user's topic/text; pick direction(s) per scene (dark-grid hook, cream explain, selection word, phone, prompt, diagram, compare, checklist); keep text short and readable on a phone. Original copy/branding only.
 4. Render: `python3 scripts/render.py scene.json -o out.mp4`
 5. Verify output (exists, 1080x1920, duration) before delivering. Report failures plainly.
+
+## Tools (prottekta alada doc)
+`docs/tools/README.md` index: render.py, Scene JSON, Pillow, ffmpeg/ffprobe, smoke test, Three.js, SVG/SMIL, Mermaid. Animation examples: `examples/animations/01-08`, Three.js `examples/threejs/orbital-hero.html` (pinned CDN, network — approval first, fallback in docs/tools/threejs.md).

@@ -1,0 +1,53 @@
+{
+  "duration": 2.8,
+  "theme": "dark-grid",
+  "accent": "#FFD166",
+  "elements": [
+    {
+      "type": "text",
+      "text": "COMPARE + CHECK",
+      "size": 68,
+      "y": 360,
+      "start": 0,
+      "duration": 0.8
+    },
+    {
+      "type": "card",
+      "title": "FAST",
+      "title_color": "#FFD166",
+      "text": "quick steps\nobserve, act",
+      "x": 285,
+      "y": 760,
+      "start": 0.3,
+      "duration": 1,
+      "width": 440,
+      "size": 42,
+      "title_size": 48
+    },
+    {
+      "type": "card",
+      "title": "CAREFUL",
+      "title_color": "#8FD3FF",
+      "text": "plans first\nchecks its work",
+      "x": 795,
+      "y": 760,
+      "start": 0.6,
+      "duration": 1,
+      "width": 440,
+      "size": 42,
+      "title_size": 48
+    },
+    {
+      "type": "checklist",
+      "title": "You will need",
+      "items": [
+        "User approval",
+        "Python + Pillow",
+        "ffmpeg"
+      ],
+      "y": 1350,
+      "start": 1,
+      "duration": 1.2
+    }
+  ]
+}

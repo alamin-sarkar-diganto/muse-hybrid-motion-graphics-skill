@@ -1,0 +1,31 @@
+{
+  "duration": 2.8,
+  "theme": "cream",
+  "accent": "#22C55E",
+  "elements": [
+    {
+      "type": "text",
+      "text": "PHONE STORY",
+      "size": 76,
+      "y": 300,
+      "start": 0,
+      "duration": 0.8
+    },
+    {
+      "type": "phone",
+      "title": "Settings",
+      "rows": [
+        "Network",
+        "Apps",
+        "Battery",
+        "Display"
+      ],
+      "highlight": 2,
+      "ring_label": "82%",
+      "footer": "found for you",
+      "y": 1050,
+      "start": 0.3,
+      "duration": 1.6
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "duration": 2.4,
+  "theme": "dark-grid",
+  "accent": "#3A78F6",
+  "elements": [
+    {
+      "type": "text",
+      "text": "One word gets",
+      "size": 72,
+      "y": 700,
+      "start": 0,
+      "duration": 0.8
+    },
+    {
+      "type": "selection",
+      "text": "picked",
+      "size": 110,
+      "y": 900,
+      "start": 0.4,
+      "duration": 1.2
+    },
+    {
+      "type": "text",
+      "text": "editor box + handles",
+      "size": 48,
+      "y": 1120,
+      "start": 1,
+      "duration": 0.8,
+      "color": "#C7D2FE"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "duration": 2.4,
+  "theme": "dark-grid",
+  "accent": "#22C55E",
+  "elements": [
+    {
+      "type": "text",
+      "text": "TEXT",
+      "size": 120,
+      "y": 760,
+      "start": 0,
+      "duration": 1,
+      "underline": true
+    },
+    {
+      "type": "text",
+      "text": "rise + fade in",
+      "size": 54,
+      "y": 940,
+      "start": 0.5,
+      "duration": 1,
+      "color": "#C7D2FE"
+    }
+  ]
+}

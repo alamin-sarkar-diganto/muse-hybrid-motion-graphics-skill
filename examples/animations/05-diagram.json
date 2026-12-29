@@ -1,0 +1,45 @@
+{
+  "duration": 2.8,
+  "theme": "cream",
+  "accent": "#3A78F6",
+  "elements": [
+    {
+      "type": "text",
+      "text": "HUB DIAGRAM",
+      "size": 76,
+      "y": 420,
+      "start": 0,
+      "duration": 0.8
+    },
+    {
+      "type": "diagram",
+      "hub": "HYBRID",
+      "hub_sub": "pipeline",
+      "nodes": [
+        {
+          "label": "Brief",
+          "dx": -300,
+          "dy": -260
+        },
+        {
+          "label": "Scene",
+          "dx": 300,
+          "dy": -260
+        },
+        {
+          "label": "Render",
+          "dx": -300,
+          "dy": 300
+        },
+        {
+          "label": "Verify",
+          "dx": 300,
+          "dy": 300
+        }
+      ],
+      "y": 1050,
+      "start": 0.3,
+      "duration": 1.8
+    }
+  ]
+}
