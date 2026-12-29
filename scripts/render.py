@@ -4,7 +4,7 @@
 Scene JSON -> native 1080x1920 MP4/GIF via PIL frames + ffmpeg.
 Single scene, or multi-scene sequence ("scenes": [...]) with crossfades.
 Themes: "dark-grid", "cream", "premium-dark" / "premium-cream"
-(textured grain, vignette, animated lighting, colour grade). Elements:
+(studio light field, depth bokeh, animated grain, vignette, colour grade; no grid). Elements:
 text, selection, bar, ring, card, checklist, dots, pill, phone, prompt,
 diagram, orb, glass, dashboard (glossy specular cards + light sweep).
 No network, no telemetry. Run only with user approval (see README).
@@ -112,7 +112,9 @@ def _background_uncached(scene, t):
 
 def background(scene, t):
     theme = scene.get("theme", "")
-    if theme in ("cream", "dark-grid", "premium-dark", "premium-cream"):
+    if theme in ("premium-dark", "premium-cream"):
+        return _background_uncached(scene, t)  # smooth per-frame particles
+    if theme in ("cream", "dark-grid"):
         key = (theme, round(t * 2))
         if key not in _BG_CACHE:
             if len(_BG_CACHE) > 24:
@@ -153,31 +155,78 @@ def _gradient(top,bot):
     img=Image.new("RGB",(W,H),top); d=ImageDraw.Draw(img)
     for y in range(H): d.line([(0,y),(W,y)],fill=mix(top,bot,y/H))
     return img.convert("RGBA")
+_BOKEH_CACHE={}
+def _bokeh_sprite(r,color,alpha):
+    key=(r,color,alpha//4)
+    if key not in _BOKEH_CACHE:
+        d=r*2+8; spr=Image.new("RGBA",(d,d),(0,0,0,0)); dr=ImageDraw.Draw(spr)
+        # soft radial falloff: concentric discs, then heavy blur -> no hard dot edge
+        for i in range(r,0,-2):
+            f=i/r; a=int(alpha*(1-f)**1.6)
+            dr.ellipse([d/2-i,d/2-i,d/2+i,d/2+i],fill=color+(a,))
+        _BOKEH_CACHE[key]=spr.filter(ImageFilter.GaussianBlur(max(2,r*0.35)))
+    return _BOKEH_CACHE[key]
+_LIGHT_CACHE={}
+def _light_field(cream,t):
+    """Studio backdrop light, computed at quarter res and upscaled:
+    smooth aurora pools + diagonal shaft, no hard ellipse edges, no grid."""
+    key=(cream,round(t*2))
+    if key in _LIGHT_CACHE: return _LIGHT_CACHE[key]
+    if len(_LIGHT_CACHE)>10: _LIGHT_CACHE.clear()
+    w,h=W//4,H//4
+    if cream:
+        base=_gradient((253,246,226),(238,219,182)).resize((w,h))
+        pools=[(0.82,0.06,0.85,(255,196,120),86),(0.08,0.92,0.8,(255,214,150),64),
+               (0.25,0.45,0.95,(255,255,248),58),(0.9,0.72,0.6,(244,190,140),40)]
+    else:
+        base=_gradient((17,19,42),(4,5,16)).resize((w,h))
+        pools=[(0.82,0.02,0.95,(196,86,54),104),(0.04,0.98,0.9,(42,80,186),104),
+               (0.42,0.46,1.1,(86,62,162),78),(0.94,0.76,0.66,(20,134,134),48)]
+    glow=Image.new("RGBA",(w,h),(0,0,0,0)); gd=ImageDraw.Draw(glow)
+    for i,(fx,fy,fr,col,al) in enumerate(pools):
+        cx=(fx+math.sin(t*0.22+i*1.7)*0.045)*w
+        cy=(fy+math.cos(t*0.17+i*2.3)*0.03)*h
+        r=fr*w*(1+math.sin(t*0.3+i)*0.05)
+        breathe=0.9+0.1*math.sin(t*0.4+i*1.3)
+        gd.ellipse([cx-r,cy-r*1.25,cx+r,cy+r*1.25],fill=col+(int(al*breathe),))
+    glow=glow.filter(ImageFilter.GaussianBlur(46))
+    img=Image.alpha_composite(base,glow)
+    # slow diagonal light shaft, very soft
+    shaft=Image.new("RGBA",(w,h),(0,0,0,0)); sd=ImageDraw.Draw(shaft)
+    sx=((t*14)%(w*2.2))-w*0.6
+    sd.polygon([(sx,h),(sx+w*0.34,0),(sx+w*0.62,0),(sx+w*0.28,h)],
+               fill=(255,244,220,12 if cream else 8))
+    img=Image.alpha_composite(img,shaft.filter(ImageFilter.GaussianBlur(52)))
+    # horizon glow near floor for depth
+    hor=Image.new("RGBA",(w,h),(0,0,0,0)); hd=ImageDraw.Draw(hor)
+    hd.ellipse([-w*0.3,h*0.86,w*1.3,h*1.22],
+               fill=(255,220,170,44) if cream else (70,90,190,40))
+    img=Image.alpha_composite(img,hor.filter(ImageFilter.GaussianBlur(30)))
+    img=img.resize((W,H),Image.BICUBIC).filter(ImageFilter.GaussianBlur(2))
+    _LIGHT_CACHE[key]=img
+    return img
 def _premium_bg(scene,t):
     cream=scene.get("theme")=="premium-cream"
-    img=_gradient((255,250,233) if cream else (24,20,58),(243,224,186) if cream else (5,7,24))
-    glow=Image.new("RGBA",(W,H),(0,0,0,0)); gd=ImageDraw.Draw(glow)
-    dx=math.sin(t*0.45)*70; dy=math.cos(t*0.35)*50
-    if cream:
-        gd.ellipse([W*0.45+dx,-420,W+520,620],fill=(255,176,84,120))
-        gd.ellipse([-520,H-720,430,H+380],fill=(255,205,130,95))
-        gd.ellipse([W*0.15,H*0.38+dy,W*0.9,H*0.72],fill=(255,255,255,70))
-    else:
-        gd.ellipse([W*0.32+dx,-460,W+560,640],fill=(232,84,44,150))
-        gd.ellipse([-560,H-760,420,H+420],fill=(36,92,230,125))
-        gd.ellipse([W*0.12,H*0.36+dy,W*0.98,H*0.8],fill=(138,52,150,72))
-        gd.ellipse([W*0.55,H*0.62,W*1.25,H*1.02],fill=(20,180,170,42))
-    img=Image.alpha_composite(img,glow.filter(ImageFilter.GaussianBlur(150)))
-    d=ImageDraw.Draw(img,"RGBA")
-    gc=(120,90,30,3) if cream else (255,255,255,5)
-    for gx in range(0,W+1,90): d.line([(gx,0),(gx,H)],fill=gc,width=1)
-    for gy in range(0,H+1,90): d.line([(0,gy),(W,gy)],fill=gc,width=1)
-    # floating dust / bokeh for depth
-    for i in range(42):
-        px=(i*173+math.sin(t*0.6+i)*18)%W; py=(i*271+t*(12+i%5*4))%H; r=2+(i%4)*2
-        d.ellipse([px-r,py-r,px+r,py+r],fill=(255,255,255,26 if not cream else 34))
-    img=Image.alpha_composite(img,_grain(12 if cream else 16))
-    img=Image.alpha_composite(img,_vignette(70 if cream else 135))
+    img=_light_field(cream,t).copy()
+    # depth bokeh particles: blurred, varied size/parallax, slow drift + twinkle.
+    # Deliberately NO grid lines and NO hard white dust dots (cheap look).
+    for i in range(64):
+        seed=i*2654435761%10000/10000.0
+        depth=(i%5)/4.0                      # 0 far .. 1 near
+        r=int(5+depth*30+seed*10)
+        speed=5+depth*13                     # px/s upward, near = faster
+        px=(seed*W+math.sin(t*(0.25+depth*0.3)+i*1.9)*(10+depth*22))%W
+        py=(H-((i*331+t*speed)%(H+160)))+80
+        tw=0.72+0.28*math.sin(t*(0.8+seed)+i*2.4)
+        alpha=int((13+depth*26)*tw) if not cream else int((14+depth*22)*tw)
+        col=(255,214,160) if cream else ((255,226,196) if i%3 else (190,210,255))
+        spr=_bokeh_sprite(r,col,alpha)
+        img.alpha_composite(spr,(int(px-spr.width/2),int(py-spr.height/2)))
+    # animated fine grain (shifted crop each frame, low alpha) + soft vignette
+    grain=_grain(7 if cream else 9)
+    gx,gy=int((t*37)%64),int((t*53)%64)
+    img.alpha_composite(grain.crop((gx,gy,gx+W-64,gy+H-64)).resize((W,H)))
+    img=Image.alpha_composite(img,_vignette(46 if cream else 96))
     return img
 _SHADOW_CACHE={}
 def glossy_sprite(w,h,radius,top,bot,alpha=255,sweep=0.0):
