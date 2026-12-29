@@ -254,8 +254,10 @@ re-render it yourself with
 ### Premium showcase
 
 `examples/premium-showcase.json` uses the **premium themes**
-(`premium-dark` / `premium-cream`): film-grain texture, vignette, animated
-lighting, colour grade, glossy glass/dashboard cards with specular highlights
+(`premium-dark` / `premium-cream`): studio light-field backdrop (soft aurora
+pools, slow light shaft, horizon glow — **no grid lines, no hard dust dots**),
+depth-bokeh particles with parallax drift, animated fine grain, vignette,
+colour grade, glossy glass/dashboard cards with specular highlights
 and light sweep, glowing ring and orbs, expo/spring easing.
 
 `python3 scripts/render.py examples/premium-showcase.json -o premium.mp4`
