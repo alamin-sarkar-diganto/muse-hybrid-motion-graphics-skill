@@ -262,6 +262,20 @@ and light sweep, glowing ring and orbs, expo/spring easing.
 
 `python3 scripts/render.py examples/premium-showcase.json -o premium.mp4`
 
+
+## 🏙️ Scroll-Travel Hero skill
+
+Reel-pattern theke original skill: tower/product center, sunset sky, massive
+headline subject er pichone, scroll e niche travel, stat/marker reveal,
+split before/after critique. Per-second beat breakdown (nijer bhashay):
+[`docs/scroll-travel-hero.md`](docs/scroll-travel-hero.md) ·
+Skill: [`skills/scroll-travel-hero/SKILL.md`](skills/scroll-travel-hero/SKILL.md)
+
+- **3D hero (Three.js):** `examples/threejs/scroll-travel-hero.html` —
+  procedural tower, emissive windows, sunset fog/lighting, scroll camera
+  descent, `?title=&floors=&homes=` customise. Pinned CDN, approval chara na.
+- **Motion/reel version:** `python3 scripts/render.py examples/scroll-travel-hero.json -o hero.mp4`
+
 ## 🔒 Safety & honesty
 
 - **Approval first.** Repo code never runs just because a link was shared.

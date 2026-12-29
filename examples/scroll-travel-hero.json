@@ -1,0 +1,96 @@
+{
+ "scenes": [
+  {
+   "theme": "premium-dark",
+   "accent": "#FF7A1A",
+   "duration": 4,
+   "elements": [
+    {
+     "type": "pill",
+     "text": "SCROLL-TRAVEL HERO",
+     "y": 280,
+     "size": 40,
+     "start": 0.1,
+     "duration": 1.1,
+     "easing": "expo"
+    },
+    {
+     "type": "text",
+     "text": "SKYLINE",
+     "y": 520,
+     "size": 170,
+     "start": 0.3,
+     "duration": 1.2,
+     "easing": "expo"
+    },
+    {
+     "type": "selection",
+     "text": "tower",
+     "y": 720,
+     "size": 120,
+     "start": 0.8,
+     "duration": 1.2,
+     "easing": "expo"
+    },
+    {
+     "type": "text",
+     "text": "Scroll down the building.",
+     "y": 1050,
+     "size": 52,
+     "start": 1.6,
+     "duration": 1.2,
+     "easing": "expo",
+     "color": "#FFD9B0"
+    },
+    {
+     "type": "ring",
+     "label": "42",
+     "y": 1420,
+     "radius": 180,
+     "size": 90,
+     "width": 30,
+     "start": 2.2,
+     "duration": 1.6
+    }
+   ]
+  },
+  {
+   "theme": "premium-cream",
+   "accent": "#16A34A",
+   "duration": 4,
+   "elements": [
+    {
+     "type": "text",
+     "text": "Numbers on scroll.",
+     "y": 420,
+     "size": 96,
+     "start": 0.15,
+     "duration": 1.2,
+     "easing": "expo"
+    },
+    {
+     "type": "checklist",
+     "title": "As you travel down",
+     "items": [
+      "42 floors",
+      "180 homes",
+      "Sunset deck"
+     ],
+     "y": 900,
+     "width": 900,
+     "start": 0.8,
+     "duration": 2.2
+    },
+    {
+     "type": "pill",
+     "text": "Before or after?",
+     "y": 1550,
+     "size": 48,
+     "start": 2.6,
+     "duration": 1.1,
+     "easing": "spring"
+    }
+   ]
+  }
+ ]
+}
