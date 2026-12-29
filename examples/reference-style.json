@@ -1,0 +1,219 @@
+{
+  "scenes": [
+    {
+      "accent": "#FF7A1A",
+      "duration": 3.2,
+      "elements": [
+        {
+          "duration": 0.9,
+          "size": 84,
+          "start": 0.1,
+          "text": "Your helper can now",
+          "type": "text",
+          "y": 420
+        },
+        {
+          "duration": 0.8,
+          "size": 92,
+          "start": 0.55,
+          "text": "really",
+          "type": "selection",
+          "x": 540,
+          "y": 545
+        },
+        {
+          "duration": 0.9,
+          "size": 80,
+          "start": 0.7,
+          "text": "run the workflow.",
+          "type": "text",
+          "x": 540,
+          "y": 690
+        },
+        {
+          "duration": 1.2,
+          "footer": "Helper is driving",
+          "height": 920,
+          "highlight": 3,
+          "rows": [
+            {
+              "color": "#3A78F6",
+              "label": "Inbox"
+            },
+            {
+              "color": "#8B5CF6",
+              "label": "Calendar"
+            },
+            {
+              "color": "#F59E0B",
+              "label": "Files"
+            },
+            {
+              "color": "#22C55E",
+              "label": "Settings"
+            }
+          ],
+          "start": 1.0,
+          "subtitle": "Today",
+          "title": "Home",
+          "type": "phone",
+          "width": 500,
+          "y": 1230
+        },
+        {
+          "colors": [
+            "#3A78F6",
+            "#FF5C54",
+            "#FFBD2E",
+            "#28C864"
+          ],
+          "duration": 1.2,
+          "start": 1.6,
+          "type": "dots",
+          "y": 1760
+        }
+      ],
+      "theme": "dark-grid"
+    },
+    {
+      "accent": "#22C55E",
+      "duration": 3.4,
+      "elements": [
+        {
+          "duration": 0.8,
+          "size": 96,
+          "start": 0.1,
+          "text": "Just ask.",
+          "type": "text",
+          "y": 330
+        },
+        {
+          "duration": 1.8,
+          "label": "Agent",
+          "size": 52,
+          "start": 0.5,
+          "text": "Open Settings, find Battery",
+          "type": "prompt",
+          "y": 620
+        },
+        {
+          "duration": 1.4,
+          "height": 980,
+          "ring_caption": "Battery level, found for you",
+          "ring_label": "76%",
+          "ring_radius": 165,
+          "start": 1.1,
+          "subtitle": "About 14 hours left",
+          "title": "Battery",
+          "type": "phone",
+          "width": 500,
+          "y": 1290
+        }
+      ],
+      "theme": "cream"
+    },
+    {
+      "accent": "#3A78F6",
+      "duration": 3.2,
+      "elements": [
+        {
+          "duration": 0.9,
+          "size": 88,
+          "start": 0.1,
+          "text": "Through one hub,\nit plugs into",
+          "type": "text",
+          "y": 380
+        },
+        {
+          "duration": 1.6,
+          "hub": "BRIDGE",
+          "hub_sub": "local server",
+          "nodes": [
+            {
+              "dx": -300,
+              "dy": -330,
+              "label": "Chat app"
+            },
+            {
+              "dx": 300,
+              "dy": -330,
+              "label": "Editor"
+            },
+            {
+              "dx": 0,
+              "dy": 360,
+              "label": "CLI"
+            }
+          ],
+          "start": 0.6,
+          "type": "diagram",
+          "y": 1080
+        },
+        {
+          "color": "#161826",
+          "duration": 0.9,
+          "fill": "#FFFFFF",
+          "start": 1.7,
+          "text": "Free and open source",
+          "type": "pill",
+          "y": 1620
+        }
+      ],
+      "theme": "cream"
+    },
+    {
+      "accent": "#FFBD2E",
+      "duration": 3.4,
+      "elements": [
+        {
+          "duration": 0.8,
+          "size": 88,
+          "start": 0.1,
+          "text": "Fast, or careful.",
+          "type": "text",
+          "y": 400
+        },
+        {
+          "duration": 1.0,
+          "height": 560,
+          "size": 50,
+          "start": 0.5,
+          "text": "observe\nthen act\n\nquick steps",
+          "title": "FAST",
+          "title_color": "#FFBD2E",
+          "type": "card",
+          "width": 470,
+          "x": 300,
+          "y": 900
+        },
+        {
+          "duration": 1.0,
+          "height": 560,
+          "size": 50,
+          "start": 0.75,
+          "text": "plans first\nchecks after\n\nstep by step",
+          "title": "CAREFUL",
+          "title_color": "#7FB2FF",
+          "type": "card",
+          "width": 470,
+          "x": 780,
+          "y": 900
+        },
+        {
+          "duration": 1.6,
+          "items": [
+            "An API key",
+            "USB debugging on"
+          ],
+          "size": 48,
+          "start": 1.4,
+          "title": "You will need",
+          "type": "checklist",
+          "width": 880,
+          "y": 1500
+        }
+      ],
+      "theme": "dark-grid"
+    }
+  ]
+}

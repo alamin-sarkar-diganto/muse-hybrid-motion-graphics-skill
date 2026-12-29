@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="220" viewBox="0 0 1080 220" role="img" aria-label="Pipeline: brief, approval, scene JSON, render, verify, deliver">
+  <rect width="1080" height="220" rx="28" fill="#10122e"/>
+  <g stroke="#2a2f5e" stroke-width="1">
+    <path d="M90 0V220M180 0V220M270 0V220M360 0V220M450 0V220M540 0V220M630 0V220M720 0V220M810 0V220M900 0V220M990 0V220"/>
+    <path d="M0 55H1080M0 110H1080M0 165H1080"/>
+  </g>
+  <ellipse cx="930" cy="10" rx="260" ry="120" fill="#d64a28" opacity="0.35"/>
+  <g font-family="Verdana, sans-serif" font-size="21" font-weight="bold" text-anchor="middle">
+    <g><rect x="30" y="72" width="140" height="76" rx="20" fill="#fffdf4"/><text x="100" y="118" fill="#161826">BRIEF</text></g>
+    <g><rect x="205" y="72" width="150" height="76" rx="20" fill="#ffbd2e"/><text x="280" y="118" fill="#161826">APPROVAL</text></g>
+    <g><rect x="390" y="72" width="150" height="76" rx="20" fill="#fffdf4"/><text x="465" y="118" fill="#161826">SCENE JSON</text></g>
+    <g><rect x="575" y="72" width="140" height="76" rx="20" fill="#3a78f6"/><text x="645" y="118" fill="#ffffff">RENDER</text></g>
+    <g><rect x="750" y="72" width="140" height="76" rx="20" fill="#22c55e"/><text x="820" y="118" fill="#ffffff">VERIFY</text></g>
+    <g><rect x="925" y="72" width="130" height="76" rx="20" fill="#fffdf4"/><text x="990" y="118" fill="#161826">DELIVER</text></g>
+  </g>
+  <g stroke="#f5e9c8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M172 110H200"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+    <path d="M357 110H385"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+    <path d="M542 110H570"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+    <path d="M717 110H745"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+    <path d="M892 110H920"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+  </g>
+  <circle r="9" fill="#ff5c54"><animateMotion dur="5s" repeatCount="indefinite" path="M100 185 H990"/></circle>
+  <circle r="9" fill="#ffbd2e"><animateMotion dur="5s" begin="-1.6s" repeatCount="indefinite" path="M100 185 H990"/></circle>
+  <circle r="9" fill="#28c864"><animateMotion dur="5s" begin="-3.3s" repeatCount="indefinite" path="M100 185 H990"/></circle>
+  <text x="540" y="42" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#ffffff" text-anchor="middle">one link in, one verified video out</text>
+</svg>
