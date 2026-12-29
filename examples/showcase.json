@@ -1,0 +1,15 @@
+{"scenes":[
+ {"duration":2.6,"theme":"dark-grid","accent":"#FF7A1A","elements":[
+  {"type":"text","text":"Motion,","size":110,"y":620,"start":0.1,"duration":0.8},
+  {"type":"selection","text":"beautifully","size":92,"y":770,"start":0.45,"duration":0.8},
+  {"type":"text","text":"drawn in code.","size":84,"y":930,"start":0.8,"duration":0.8},
+  {"type":"dots","y":1150,"start":1.2,"duration":1.0,"colors":["#3A78F6","#FF5C54","#FFBD2E","#28C864"]}]},
+ {"duration":2.8,"theme":"cream","accent":"#22C55E","elements":[
+  {"type":"text","text":"Just ask.","size":100,"y":430,"start":0.1,"duration":0.8},
+  {"type":"prompt","label":"Agent","text":"Make it move, beautifully","size":50,"y":720,"start":0.5,"duration":1.8},
+  {"type":"pill","text":"scene JSON  →  MP4 / GIF","y":1050,"start":1.4,"duration":0.9,"fill":"#161826","color":"#FFFFFF"}]},
+ {"duration":2.6,"theme":"dark-grid","accent":"#22C55E","elements":[
+  {"type":"text","text":"1080 × 1920","size":104,"y":700,"start":0.1,"duration":0.8},
+  {"type":"ring","label":"100%","radius":190,"y":1080,"start":0.6,"duration":1.4},
+  {"type":"pill","text":"rendered + verified","y":1450,"start":1.3,"duration":0.9}]}
+]}

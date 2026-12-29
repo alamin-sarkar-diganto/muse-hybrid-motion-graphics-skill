@@ -10,7 +10,7 @@ Render kore + probe kore proof dey je pipeline sotti kaj kore, claim na.
 1. intro.json 30fps + reference-style.json 12fps render kore /tmp te.
 2. File size >10KB check.
 3. ffprobe width,height exactly 1080,1920 assert.
-4. Three.js example + animation JSON gulo static check (pinned CDN, fallback, valid JSON).
+4. Showcase + animation JSON gulo static check (valid JSON, showcase GIF ache).
 5. Sob pass hole `SMOKE PASS`.
 
 ```bash

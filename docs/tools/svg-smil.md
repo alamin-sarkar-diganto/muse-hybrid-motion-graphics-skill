@@ -4,7 +4,7 @@ README banner/preview animation code-drawn SVG diye, SMIL animate tag e chole, J
 
 ## Kivabe kaj kore
 - `assets/pipeline.svg`: pipeline box + moving dot, `<animate>` / `<animateMotion>`.
-- `assets/threejs-preview.svg`: orbit ring rotate animation.
+- `assets/showcase.gif`: renderer diye banano showcase animation (GIF, SVG na).
 - GitHub README te direct animate hoy, external image/host lage na.
 - Text/vector tai choto file, zoom e crisp.
 
