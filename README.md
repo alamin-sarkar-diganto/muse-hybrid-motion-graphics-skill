@@ -251,6 +251,15 @@ cream prompt card → verified ring stat, rendered by this repo's own
 re-render it yourself with
 `python3 scripts/render.py examples/showcase.json -o showcase.mp4`.
 
+### Premium showcase
+
+`examples/premium-showcase.json` uses the **premium themes**
+(`premium-dark` / `premium-cream`): film-grain texture, vignette, animated
+lighting, colour grade, glossy glass/dashboard cards with specular highlights
+and light sweep, glowing ring and orbs, expo/spring easing.
+
+`python3 scripts/render.py examples/premium-showcase.json -o premium.mp4`
+
 ## 🔒 Safety & honesty
 
 - **Approval first.** Repo code never runs just because a link was shared.

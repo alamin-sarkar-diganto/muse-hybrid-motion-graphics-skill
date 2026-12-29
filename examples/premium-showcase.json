@@ -1,0 +1,200 @@
+{
+ "scenes": [
+  {
+   "accent": "#FF7A1A",
+   "duration": 5,
+   "elements": [
+    {
+     "duration": 1.4,
+     "radius": 54,
+     "start": 0,
+     "type": "orb",
+     "x": 118,
+     "y": 392
+    },
+    {
+     "duration": 1.4,
+     "radius": 36,
+     "start": 0.2,
+     "type": "orb",
+     "x": 952,
+     "y": 812
+    },
+    {
+     "duration": 1.1,
+     "easing": "expo",
+     "size": 40,
+     "start": 0.1,
+     "text": "MUSE HYBRID MOTION",
+     "type": "pill",
+     "y": 300
+    },
+    {
+     "duration": 1.2,
+     "easing": "expo",
+     "rise": 90,
+     "size": 122,
+     "start": 0.35,
+     "text": "Motion that",
+     "type": "text",
+     "y": 540
+    },
+    {
+     "duration": 1.2,
+     "easing": "expo",
+     "size": 118,
+     "start": 0.8,
+     "text": "sells.",
+     "type": "selection",
+     "y": 700
+    },
+    {
+     "duration": 2.2,
+     "easing": "expo",
+     "height": 600,
+     "kpi": "+248%",
+     "rise": 110,
+     "start": 1.5,
+     "subtitle": "Live performance",
+     "title": "Campaign",
+     "type": "dashboard",
+     "width": 900,
+     "y": 1260
+    },
+    {
+     "bold": false,
+     "color": "#D8DCF5",
+     "duration": 1.2,
+     "easing": "expo",
+     "size": 46,
+     "start": 3.1,
+     "text": "Describe the scene. We render it.",
+     "type": "text",
+     "y": 1680
+    }
+   ],
+   "theme": "premium-dark"
+  },
+  {
+   "accent": "#16A34A",
+   "duration": 5,
+   "elements": [
+    {
+     "duration": 1.2,
+     "easing": "expo",
+     "rise": 90,
+     "size": 104,
+     "start": 0.15,
+     "text": "Just describe it.",
+     "type": "text",
+     "y": 400
+    },
+    {
+     "duration": 2.4,
+     "easing": "expo",
+     "height": 310,
+     "label": "Agent",
+     "size": 50,
+     "start": 0.7,
+     "text": "Make it move, beautifully",
+     "type": "prompt",
+     "width": 920,
+     "y": 760
+    },
+    {
+     "duration": 2.2,
+     "easing": "expo",
+     "items": [
+      "Native 1080 x 1920",
+      "Glossy, smooth animation",
+      "Ready to ship"
+     ],
+     "start": 1.9,
+     "title": "Rendered for you",
+     "type": "checklist",
+     "width": 900,
+     "y": 1280
+    },
+    {
+     "color": "#FFFFFF",
+     "duration": 1.1,
+     "easing": "expo",
+     "fill": "#161826",
+     "size": 42,
+     "start": 3.4,
+     "text": "scene JSON  ->  MP4 / GIF",
+     "type": "pill",
+     "y": 1685
+    }
+   ],
+   "theme": "premium-cream"
+  },
+  {
+   "accent": "#22C55E",
+   "duration": 5,
+   "elements": [
+    {
+     "duration": 1.4,
+     "radius": 46,
+     "start": 0,
+     "type": "orb",
+     "x": 930,
+     "y": 386
+    },
+    {
+     "duration": 1.2,
+     "easing": "expo",
+     "rise": 90,
+     "size": 104,
+     "start": 0.2,
+     "text": "Your product,",
+     "type": "text",
+     "y": 500
+    },
+    {
+     "duration": 1.2,
+     "easing": "expo",
+     "size": 104,
+     "start": 0.65,
+     "text": "in motion.",
+     "type": "selection",
+     "y": 650
+    },
+    {
+     "duration": 2.2,
+     "easing": "expo",
+     "label": "100%",
+     "radius": 205,
+     "size": 96,
+     "start": 1.4,
+     "type": "ring",
+     "width": 34,
+     "y": 1080
+    },
+    {
+     "bold": false,
+     "color": "#D8DCF5",
+     "duration": 1.1,
+     "easing": "expo",
+     "size": 46,
+     "start": 2.6,
+     "text": "1080 x 1920  -  rendered + verified",
+     "type": "text",
+     "y": 1430
+    },
+    {
+     "color": "#062B16",
+     "duration": 1.2,
+     "easing": "spring",
+     "fill": "#22C55E",
+     "size": 54,
+     "start": 3.3,
+     "text": "Beautifully.",
+     "type": "pill",
+     "y": 1620
+    }
+   ],
+   "theme": "premium-dark"
+  }
+ ]
+}

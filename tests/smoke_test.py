@@ -17,6 +17,7 @@ check("intro.json", "/tmp/mhmg_smoke.mp4", 30)
 check("reference-style.json", "/tmp/mhmg_ref_smoke.mp4", 12)
 # Static checks: showcase recipe + GIF, animation JSON valid, docs exist.
 json.load(open(f"{root}/examples/showcase.json"))
+json.load(open(f"{root}/examples/premium-showcase.json"))
 assert os.path.getsize(f"{root}/assets/showcase.gif") > 10000
 assert not os.path.exists(f"{root}/assets/threejs-preview.svg")
 anims = sorted(glob.glob(f"{root}/examples/animations/*.json"))
