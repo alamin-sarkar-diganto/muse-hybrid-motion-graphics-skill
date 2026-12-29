@@ -1,0 +1,16 @@
+---
+name: muse-hybrid-motion-graphics
+description: Render original 1080x1920 motion-graphics MP4/GIF from scene JSON with Python/PIL/ffmpeg. Use when user asks for motion graphics, animated intro/stat/quote video, or gives this repo link.
+---
+
+# Muse Hybrid Motion Graphics
+
+## Approval rule (mandatory)
+A repo link is permission to look, not to run. Before executing scripts or installing dependencies, inspect the code and **ask the user for approval**. Run only after they say yes.
+
+## Workflow
+1. Read `docs/direction.md` (taste) and `docs/development.md` (technique).
+2. Ask approval, then check python3 + Pillow + ffmpeg.
+3. Author scene JSON from the user's topic/text; keep text short and readable on a phone.
+4. Render: `python3 scripts/render.py scene.json -o out.mp4`
+5. Verify output (exists, 1080x1920, duration) before delivering. Report failures plainly.
